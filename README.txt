@@ -1,0 +1,5 @@
+I did this exercise separately because the instructor in the main UiPath video uses code snippets that directly reference Excel and require the program to run. Since I didn't have Excel installed, I decided to rebuild the program from scratch so it would work without it.
+
+My program yielded higher figures than the professor's; I had to thoroughly examine the code to figure out what was wrong. It took me a while to realize this because I hadn't followed the professor's video step-by-step. Upon reviewing the transcript, I noticed he mentioned—almost at the end—that his initial run had failed because the program didn't read one of the files, resulting in slightly lower figures. That was an issue I had already corrected because I had spotted it myself.
+
+It amazed me to realize that I had actually noticed that detail, which is why it turned out well for me. The thing is, it never even crossed my mind that the professor might have made a mistake, which is why it took me longer to figure it out.
