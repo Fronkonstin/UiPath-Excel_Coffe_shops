@@ -254,15 +254,11 @@
       <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1283,3465" sap2010:WorkflowViewState.IdRef="Sequence_2">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1017.2,3916" sap2010:WorkflowViewState.IdRef="Sequence_2">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Double" Name="GranTotal" />
       <Variable x:TypeArguments="x:String" Name="finalReportParth" />
-      <Variable x:TypeArguments="s:String[]" Name="prodcutList">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="s:String[]" ExpressionText="{}{&quot;Espresso&quot;, &quot;Americano&quot;, &quot;Macchiato&quot;, &quot;Cappuccino&quot;, &quot;Latte&quot;, &quot;Flat White&quot;, &quot;Mocha&quot;, &quot;Cold Brew&quot;, &quot;Hot Tea&quot;, &quot;Iced Tea&quot;}" />
-        </Variable.Default>
-      </Variable>
+      <Variable x:TypeArguments="s:String[]" Default="[{&quot;Espresso&quot;, &quot;Americano&quot;, &quot;Macchiato&quot;, &quot;Cappuccino&quot;, &quot;Latte&quot;, &quot;Flat White&quot;, &quot;Mocha&quot;, &quot;Cold Brew&quot;, &quot;Hot Tea&quot;, &quot;Iced Tea&quot;}]" Name="prodcutList" />
       <Variable x:TypeArguments="sd:DataTable" Name="consolidatedTable" />
       <Variable x:TypeArguments="sd:DataTable" Name="totalTables" />
       <Variable x:TypeArguments="x:Int32" Name="index">
@@ -273,15 +269,37 @@
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
       </Variable>
+      <Variable x:TypeArguments="x:Boolean" Name="reportExists" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:DeleteFileX DisplayName="Delete File" sap:VirtualizedContainerService.HintSize="484,124" sap2010:WorkflowViewState.IdRef="DeleteFileX_1" Path="Sales_results/Reporte_Totales.xlsx" />
+    <ui:FileExistsX DisplayName="File Exists" Exists="[reportExists]" sap:VirtualizedContainerService.HintSize="484,174.4" sap2010:WorkflowViewState.IdRef="FileExistsX_1" Path="Sales_results\Reporte_Totales.xlsx" />
+    <If Condition="[reportExists]" sap:VirtualizedContainerService.HintSize="484,402.4" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:DeleteFileX DisplayName="Delete File" sap:VirtualizedContainerService.HintSize="416,114.4" sap2010:WorkflowViewState.IdRef="DeleteFileX_1" Path="Sales_results/Reporte_Totales.xlsx" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,89.6" sap2010:WorkflowViewState.IdRef="Sequence_6">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
     <ui:BuildDataTable DataTable="[consolidatedTable]" DisplayName="Coffe shops table" sap:VirtualizedContainerService.HintSize="484,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
-    <ui:ForEachFileX DisplayName="For Each File in Folder" Filter="Coffee*.xlsx" Folder="C:\Users\pingu\Desktop\Daily_Reports" sap:VirtualizedContainerService.HintSize="484,916" sap2010:WorkflowViewState.IdRef="ForEachFileX_1" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
+    <ui:ForEachFileX DisplayName="For Each File in Folder" Filter="Coffee*.xlsx" Folder="C:\Users\pingu\Desktop\Daily_Reports" sap:VirtualizedContainerService.HintSize="484,913.6" sap2010:WorkflowViewState.IdRef="ForEachFileX_1" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
       <ui:ForEachFileX.Body>
         <ActivityAction x:TypeArguments="si:FileInfo, x:Int32">
           <ActivityAction.Argument1>
@@ -290,7 +308,7 @@
           <ActivityAction.Argument2>
             <DelegateInArgument x:TypeArguments="x:Int32" Name="CurrentIndex" />
           </ActivityAction.Argument2>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,620" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="449.6,618.4" sap2010:WorkflowViewState.IdRef="Sequence_3">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:String" Name="currentFilePath" />
               <Variable x:TypeArguments="sd:DataTable" Name="temporaryTable" />
@@ -300,7 +318,7 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Assign sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[currentFilePath]</OutArgument>
               </Assign.To>
@@ -308,8 +326,8 @@
                 <InArgument x:TypeArguments="x:String">[CurrentFile.FullName]</InArgument>
               </Assign.Value>
             </Assign>
-            <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[temporaryTable]" DisplayName="Read data from a specified range in an Excel workbook." sap:VirtualizedContainerService.HintSize="416,227" sap2010:WorkflowViewState.IdRef="ReadRange_2" SheetName="Sheet1" WorkbookPath="[currentFilePath]" />
-            <ui:MergeDataTable Destination="[consolidatedTable]" DisplayName="Merge Data Table" sap:VirtualizedContainerService.HintSize="416,158" sap2010:WorkflowViewState.IdRef="MergeDataTable_1" MissingSchemaAction="Add" Source="[temporaryTable]" />
+            <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[temporaryTable]" DisplayName="Read data from a specified range in an Excel workbook." sap:VirtualizedContainerService.HintSize="416,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_2" SheetName="Sheet1" WorkbookPath="[currentFilePath]" />
+            <ui:MergeDataTable Destination="[consolidatedTable]" DisplayName="Merge Data Table" sap:VirtualizedContainerService.HintSize="416,157.6" sap2010:WorkflowViewState.IdRef="MergeDataTable_1" MissingSchemaAction="Add" Source="[temporaryTable]" />
           </Sequence>
         </ActivityAction>
       </ui:ForEachFileX.Body>
